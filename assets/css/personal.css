@@ -1,0 +1,1611 @@
+:root {
+  /* Deep Darkroom Espresso & Warm Charcoal-Umber Ground */
+  --bg-darkroom: #120d0a;
+  --bg-espresso-deep: #0c0806;
+  --bg-umber-glow: #221710;
+
+  /* Matte Espresso-Black Film Cards & Lifted Charcoal-Brown Shadows */
+  --espresso-black: #16100c;
+  --espresso-card: #1d1510;
+  --espresso-card-back: #150f0b;
+  --espresso-elevated: #261b14;
+  --charcoal-shadow: rgba(28, 18, 12, 0.72);
+  --charcoal-shadow-deep: rgba(5, 3, 2, 0.94);
+
+  /* Antique Parchment Text & Muted Amber Accents */
+  --parchment-text: #f3e7d2;
+  --parchment-soft: #cbb89c;
+  --parchment-muted: #938068;
+  --amber-muted: #c89452;
+  --amber-warm: #dba868;
+  --amber-deep: #9c6b32;
+  --amber-tint: rgba(200, 148, 82, 0.16);
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --header-h: 74px;
+  --wrap: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 18px);
+  background: var(--bg-darkroom);
+}
+
+body {
+  margin: 0;
+  color: var(--parchment-text);
+  font: 400 16px/1.68 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+img, video { display: block; max-width: 100%; }
+
+::selection {
+  background: rgba(219, 168, 104, 0.34);
+  color: #fff6e8;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amber-warm);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   SEAMLESS DARKROOM ESPRESSO & WARM AMBER WASH BACKDROP
+   ========================================================= */
+.watercolor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 22% 16%, rgba(164, 110, 56, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 76% 52%, rgba(132, 86, 46, 0.15) 0%, transparent 54%),
+    radial-gradient(ellipse at 32% 88%, rgba(112, 72, 38, 0.14) 0%, transparent 52%),
+    linear-gradient(155deg,
+      #16100c 0%,
+      #120d0a 42%,
+      #0e0a07 76%,
+      #140e0a 100%);
+}
+
+.wash {
+  position: absolute;
+  border-radius: 44% 56% 62% 38% / 48% 36% 64% 52%;
+  filter: url(#watercolor-bleed) blur(62px);
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wash-1 {
+  width: 68vmax;
+  height: 44vmax;
+  top: -16vmax;
+  left: -12vmax;
+  transform: rotate(-22deg);
+  background: radial-gradient(ellipse at 35% 45%,
+    rgba(205, 148, 82, 0.55) 0%,
+    rgba(156, 102, 54, 0.24) 52%,
+    transparent 76%);
+  animation: wash-drift-a 28s ease-in-out infinite alternate;
+}
+
+.wash-2 {
+  width: 64vmax;
+  height: 46vmax;
+  top: 22vh;
+  left: 18vw;
+  transform: rotate(-28deg);
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(164, 112, 64, 0.42) 0%,
+    rgba(196, 144, 84, 0.20) 52%,
+    transparent 78%);
+  animation: wash-drift-b 34s ease-in-out infinite alternate;
+}
+
+.wash-3 {
+  width: 66vmax;
+  height: 50vmax;
+  right: -14vmax;
+  bottom: -16vmax;
+  transform: rotate(-24deg);
+  background: radial-gradient(ellipse at 55% 55%,
+    rgba(176, 118, 62, 0.44) 0%,
+    rgba(128, 84, 46, 0.22) 50%,
+    transparent 76%);
+  animation: wash-drift-a 30s ease-in-out infinite alternate-reverse;
+}
+
+.wash-4 {
+  width: 48vmax;
+  height: 36vmax;
+  right: 8vw;
+  top: -10vmax;
+  transform: rotate(20deg);
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(219, 168, 104, 0.36) 0%,
+    rgba(142, 94, 52, 0.18) 54%,
+    transparent 76%);
+  animation: wash-drift-b 26s ease-in-out infinite alternate-reverse;
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#pigment-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+@keyframes wash-drift-a { to { transform: translate(3.5vmax, 2.5vmax) rotate(-17deg) scale(1.06); } }
+@keyframes wash-drift-b { to { transform: translate(-3.5vmax, -2vmax) rotate(-33deg) scale(1.08); } }
+
+#scroll-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  background: linear-gradient(90deg, #9c6b32, #c89452, #e6be88);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* =========================================================
+   HEADER (FROSTED MATTE ESPRESSO GLASS)
+   ========================================================= */
+.p-header {
+  height: var(--header-h);
+  padding: 0 max(24px, calc((100vw - var(--wrap)) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(18, 13, 10, 0.78);
+  border-bottom: 1px solid rgba(200, 148, 82, 0.16);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.p-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.p-mark {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--espresso-elevated);
+  border: 1px solid rgba(200, 148, 82, 0.45);
+  color: var(--parchment-text);
+  display: grid;
+  place-items: center;
+  font: 700 16px var(--serif);
+  box-shadow: 0 8px 20px -6px var(--charcoal-shadow-deep);
+}
+
+.p-mark span { color: var(--amber-warm); }
+
+.p-brand-name {
+  font: 600 13.5px var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--parchment-text);
+}
+
+.p-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.p-nav > a:not(.space-pill) {
+  position: relative;
+  color: var(--parchment-soft);
+  transition: color 0.22s;
+}
+
+.p-nav > a:not(.space-pill):hover,
+.p-nav > a:not(.space-pill).cur {
+  color: var(--parchment-text);
+}
+
+.p-nav > a:not(.space-pill)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--amber-warm);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.p-nav > a:not(.space-pill):hover::after,
+.p-nav > a:not(.space-pill).cur::after { transform: scaleX(1); }
+
+.space-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 148, 82, 0.24);
+  background: rgba(29, 21, 16, 0.84);
+  gap: 3px;
+}
+
+.space-switch a {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--parchment-soft);
+  transition: all 0.25s;
+}
+
+.space-switch a.is-active {
+  background: var(--amber-muted);
+  color: #140e0a;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.7);
+}
+
+.space-switch a:not(.is-active):hover {
+  color: var(--parchment-text);
+  background: rgba(200, 148, 82, 0.16);
+}
+
+.menu-toggle { display: none; }
+
+/* =========================================================
+   HERO — WHO AM I (DARKROOM ESPRESSO + ANTIQUE PARCHMENT)
+   ========================================================= */
+.p-hero {
+  width: min(1140px, calc(100% - 56px));
+  min-height: calc(100svh - var(--header-h));
+  margin: 0 auto;
+  padding: 42px 0 76px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(270px, 350px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 84px);
+  position: relative;
+}
+
+.p-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(34, 24, 18, 0.74);
+  border: 1px solid rgba(200, 148, 82, 0.30);
+  font: 500 10px var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--parchment-soft);
+  box-shadow: 0 12px 28px -12px var(--charcoal-shadow-deep);
+  backdrop-filter: blur(8px);
+}
+
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber-warm);
+  box-shadow: 0 0 12px rgba(219, 168, 104, 0.85);
+}
+
+.p-hero h1 {
+  margin: 20px 0 0;
+  font: 500 clamp(46px, 6.8vw, 90px)/0.95 var(--serif);
+  letter-spacing: -0.04em;
+  color: var(--parchment-text);
+}
+
+.p-hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber-warm);
+}
+
+.p-tagline {
+  margin: 18px 0 0;
+  max-width: 39em;
+  font-size: 16.5px;
+  line-height: 1.82;
+  color: var(--parchment-soft);
+}
+
+.p-tagline b {
+  color: var(--parchment-text);
+  font-weight: 600;
+}
+
+.p-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--amber-warm);
+  background: linear-gradient(135deg, #c89452, #dba868);
+  color: #140e0a;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+}
+
+.p-btn span { color: #140e0a; }
+
+.p-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+  box-shadow: 0 24px 44px -10px rgba(0, 0, 0, 0.92);
+}
+
+.p-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 148, 82, 0.30);
+  background: rgba(30, 22, 16, 0.72);
+  color: var(--parchment-text);
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s;
+}
+
+.p-btn-glass:hover {
+  background: rgba(46, 33, 24, 0.9);
+  border-color: var(--amber-warm);
+  transform: translateY(-2px);
+}
+
+.chapter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.chapter-pills button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(29, 21, 16, 0.72);
+  border: 1px solid rgba(200, 148, 82, 0.24);
+  font: 500 10.5px var(--mono);
+  color: var(--parchment-soft);
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.chapter-pills button:hover {
+  background: var(--amber-muted);
+  color: #140e0a;
+  font-weight: 600;
+  border-color: var(--amber-warm);
+  transform: translateY(-2px);
+}
+
+/* Portrait Card — Matte Espresso-Black + Lifted Charcoal-Brown Shadow */
+.whoami-frame {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: 100%;
+}
+
+.whoami-halo {
+  position: absolute;
+  inset: -16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(219, 168, 104, 0.26) 0%,
+    rgba(138, 92, 48, 0.14) 48%,
+    transparent 74%);
+  filter: blur(30px);
+}
+
+.whoami-card {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 0;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #241a13 0%, #19120d 58%, #130e0a 100%);
+  border: 1px solid rgba(200, 148, 82, 0.34);
+  box-shadow:
+    0 36px 76px -18px var(--charcoal-shadow-deep),
+    0 18px 36px -12px var(--charcoal-shadow),
+    inset 0 1px 0 rgba(243, 231, 210, 0.12);
+  transform: rotate(1.4deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+}
+
+.whoami-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+  border-color: var(--amber-warm);
+}
+
+.whoami-photo {
+  position: relative;
+  aspect-ratio: 4 / 4.75;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0e0a07;
+  border: 1px solid rgba(200, 148, 82, 0.22);
+}
+
+.whoami-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transform: scale(1.16);
+  transform-origin: 50% 26%;
+  filter: contrast(1.06) saturate(1.04) sepia(0.05);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.whoami-card:hover .whoami-photo img { transform: scale(1.22); }
+
+.whoami-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(12, 8, 5, 0.62));
+  pointer-events: none;
+}
+
+.whoami-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6px 16px;
+}
+
+.whoami-card figcaption b {
+  display: block;
+  font: 600 15.5px var(--serif);
+  color: var(--parchment-text);
+}
+
+.whoami-card figcaption small {
+  display: block;
+  margin-top: 2px;
+  font: 500 9px var(--mono);
+  letter-spacing: 0.11em;
+  color: var(--parchment-soft);
+}
+
+.whoami-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(200, 148, 82, 0.16);
+  border: 1px solid rgba(200, 148, 82, 0.42);
+  color: var(--amber-warm);
+  font: 500 9.5px var(--mono);
+}
+
+/* =========================================================
+   SEAMLESSLY BLENDED 35MM FILM ROLL SECTION (DARKROOM STAGE)
+   ========================================================= */
+.events-section {
+  position: relative;
+  width: 100%;
+  padding-top: 44px;
+  padding-bottom: 72px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 19, 13, 0) 0%,
+    rgba(32, 22, 15, 0.26) 14%,
+    rgba(36, 25, 17, 0.36) 50%,
+    rgba(32, 22, 15, 0.26) 86%,
+    rgba(28, 19, 13, 0) 100%
+  );
+}
+
+.events-header {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.events-header h2 {
+  margin: 14px 0 0;
+  font: 500 clamp(36px, 4.8vw, 58px)/1.03 var(--serif);
+  letter-spacing: -0.04em;
+  color: var(--parchment-text);
+}
+
+.events-header h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber-warm);
+}
+
+.events-sub {
+  max-width: 480px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: var(--parchment-soft);
+}
+
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 148, 82, 0.26);
+  background: rgba(26, 19, 14, 0.82);
+  backdrop-filter: blur(12px);
+  gap: 4px;
+}
+
+.mode-btn {
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--parchment-soft);
+  font: 500 11px var(--mono);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.mode-btn.is-active {
+  background: var(--amber-muted);
+  color: #140e0a;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.75);
+}
+
+/* Sticky 3D Film-Roll Drum Stage */
+.reel-track {
+  position: relative;
+  min-height: 440vh;
+}
+
+.reel-track.is-grid {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.reel-stage {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  min-height: 560px;
+  width: 100%;
+  overflow: hidden;
+  perspective: 1380px;
+  perspective-origin: 50% 50%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  cursor: grab;
+  user-select: none;
+}
+
+.reel-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* Warm Tungsten Light-Table Glow Behind the 3D Drum */
+.reel-back-glow {
+  position: absolute;
+  width: min(920px, 92vw);
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 52% 48%,
+    rgba(219, 168, 104, 0.16) 0%,
+    rgba(138, 92, 48, 0.09) 46%,
+    transparent 74%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Lifted Charcoal-Brown Shadow Pool under the 3D Cylinder */
+.reel-shadow-pool {
+  position: absolute;
+  width: min(860px, 90vw);
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 54%,
+    rgba(4, 2, 1, 0.72) 0%,
+    rgba(28, 19, 12, 0.36) 46%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Curved Spool Guide Arcs */
+.reel-track-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.reel-track-guides::before,
+.reel-track-guides::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 130px;
+  border: 1px dashed rgba(200, 148, 82, 0.18);
+  border-radius: 50%;
+}
+
+.reel-track-guides::before { left: max(2vw, calc(50% - 495px)); border-right: 0; }
+.reel-track-guides::after { right: max(2vw, calc(50% - 495px)); border-left: 0; }
+
+/* Matte Espresso & Muted Brass Mechanical Reel Hub HUD */
+.reel-hud {
+  position: absolute;
+  left: max(24px, calc((100vw - 1200px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #241a13, #150f0b);
+  border: 1px solid rgba(200, 148, 82, 0.34);
+  color: var(--parchment-text);
+  box-shadow:
+    0 24px 48px -14px var(--charcoal-shadow-deep),
+    0 10px 24px -8px var(--charcoal-shadow);
+}
+
+.reel-wheel-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--amber-muted);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(200, 148, 82, 0.18), transparent 70%);
+  will-change: transform;
+}
+
+.reel-wheel-icon::before,
+.reel-wheel-icon::after {
+  content: "";
+  position: absolute;
+  background: var(--parchment-soft);
+  border-radius: 2px;
+}
+
+.reel-wheel-icon::before { width: 2px; height: 32px; }
+.reel-wheel-icon::after { width: 32px; height: 2px; }
+
+.reel-wheel-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber-warm);
+  z-index: 1;
+}
+
+.reel-angle {
+  font: 500 10px var(--mono);
+  color: var(--amber-warm);
+  letter-spacing: 0.08em;
+}
+
+.reel-yaw-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(200, 148, 82, 0.14);
+  border: 1px solid rgba(200, 148, 82, 0.28);
+  font: 500 8.5px var(--mono);
+  color: var(--parchment-soft);
+  letter-spacing: 0.06em;
+}
+
+.reel-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reel-dots button {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(213, 195, 166, 0.26);
+  cursor: pointer;
+  transition: transform 0.22s, background 0.22s;
+}
+
+.reel-dots button.is-active {
+  transform: scale(1.45);
+  background: var(--amber-warm);
+  box-shadow: 0 0 10px rgba(219, 168, 104, 0.75);
+}
+
+.reel-dots button::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #1a120d;
+  border: 1px solid rgba(200, 148, 82, 0.36);
+  color: var(--parchment-text);
+  font: 500 10px var(--mono);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.reel-dots button:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.reel-scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(26, 19, 14, 0.88);
+  border: 1px solid rgba(200, 148, 82, 0.30);
+  color: var(--parchment-soft);
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.13em;
+  box-shadow: 0 12px 28px -8px var(--charcoal-shadow-deep);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* The 3D Cylindrical Film Strip Container (Rotated in +X so Back of Reel is Visible) */
+.reel-cylinder {
+  position: relative;
+  width: min(740px, 82vw);
+  height: 368px;
+  transform-style: preserve-3d;
+  z-index: 5;
+  will-change: transform;
+}
+
+/* =========================================================
+   DOUBLE-SIDED 3D MATTE ESPRESSO-BLACK 35MM FILM FRAME CARD
+   ========================================================= */
+.film-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+
+.film-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 148, 82, 0.34);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Front Face: Matte Espresso-Black Celluloid + Lifted Charcoal-Brown Shadows */
+.film-front {
+  background-color: var(--espresso-card);
+  background-image:
+    radial-gradient(ellipse at 24% 18%, rgba(219, 168, 104, 0.09) 0%, transparent 55%),
+    linear-gradient(160deg, #241b14 0%, #19120d 52%, #130d09 100%);
+  box-shadow:
+    0 34px 72px -18px var(--charcoal-shadow-deep),
+    0 16px 34px -10px var(--charcoal-shadow),
+    inset 0 1px 0 rgba(243, 231, 210, 0.14);
+  color: var(--parchment-text);
+}
+
+.film-frame.in-focus .film-front {
+  border-color: rgba(219, 168, 104, 0.66);
+  box-shadow:
+    0 40px 86px -18px rgba(3, 2, 1, 0.96),
+    0 20px 44px -10px rgba(46, 31, 20, 0.65),
+    inset 0 1px 0 rgba(243, 231, 210, 0.22);
+}
+
+/* Back Face: Authentic Matte Sepia-Espresso 35mm Celluloid Film Backing */
+.film-back {
+  transform: rotateY(180deg);
+  background-color: var(--espresso-card-back);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(200, 148, 82, 0.04) 0px,
+      rgba(200, 148, 82, 0.04) 1px,
+      transparent 1px,
+      transparent 46px
+    ),
+    radial-gradient(ellipse at 50% 50%, rgba(164, 114, 62, 0.14) 0%, transparent 68%),
+    linear-gradient(160deg, #1b130e 0%, #120c09 55%, #0d0906 100%);
+  border-color: rgba(200, 148, 82, 0.28);
+  box-shadow:
+    0 28px 60px -16px rgba(4, 2, 1, 0.92),
+    inset 0 1px 0 rgba(200, 148, 82, 0.14);
+  color: var(--parchment-soft);
+}
+
+.film-back-body {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+.film-back-body::before {
+  content: "";
+  position: absolute;
+  inset: 14px 22px;
+  border-radius: 10px;
+  border: 1px dashed rgba(200, 148, 82, 0.22);
+  background: radial-gradient(ellipse at 50% 50%, rgba(200, 148, 82, 0.06), transparent 72%);
+}
+
+.film-back-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.back-stamp {
+  font: 500 12px var(--mono);
+  letter-spacing: 0.2em;
+  color: rgba(219, 168, 104, 0.72);
+}
+
+.back-sub {
+  font: 400 10px var(--mono);
+  letter-spacing: 0.14em;
+  color: rgba(203, 184, 156, 0.48);
+}
+
+/* Realistic Punched 35mm Sprocket Perforation Strips */
+.film-sprockets {
+  position: relative;
+  height: 28px;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #100b08;
+  /* Punched sprocket holes letting warm darkroom-amber backdrop glow through */
+  background-image:
+    radial-gradient(ellipse 5.5px 7.5px at 18px 14px, rgba(58, 40, 26, 0.92) 74%, rgba(200, 148, 82, 0.34) 84%, transparent 92%);
+  background-size: 36px 28px;
+  background-repeat: repeat-x;
+  border-bottom: 1px solid rgba(200, 148, 82, 0.22);
+}
+
+.film-sprockets.bottom {
+  border-bottom: 0;
+  border-top: 1px solid rgba(200, 148, 82, 0.22);
+}
+
+/* Authentic Film Rebate Edge Markings */
+.film-edge-code {
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(16, 11, 8, 0.94);
+  font: 500 8.5px var(--mono);
+  letter-spacing: 0.14em;
+  color: rgba(219, 168, 104, 0.80);
+  text-transform: uppercase;
+}
+
+.film-inner {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 24px;
+}
+
+/* Layered Stacked Photo Deck inside the Matte Espresso Film Frame */
+.photo-stack {
+  position: relative;
+  height: 100%;
+  min-height: 210px;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+
+.stack-layer {
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(200, 148, 82, 0.42);
+  box-shadow: 0 18px 34px -12px rgba(4, 2, 1, 0.95);
+  background: #0e0a07;
+  transition: transform 0.6s cubic-bezier(0.2, 0.85, 0.2, 1), opacity 0.5s;
+}
+
+.stack-layer img,
+.stack-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stack-layer.back-2 {
+  z-index: 1;
+  transform: translate3d(-10px, -7px, -18px) rotate(-5deg) scale(0.95);
+  opacity: 0.72;
+}
+
+.stack-layer.back-1 {
+  z-index: 2;
+  transform: translate3d(10px, 6px, -9px) rotate(4deg) scale(0.97);
+  opacity: 0.88;
+}
+
+.stack-layer.front {
+  z-index: 3;
+  transform: translate3d(0, 0, 0);
+}
+
+.film-frame.in-focus .stack-layer.back-2,
+.film-frame:hover .stack-layer.back-2 {
+  transform: translate3d(-18px, -10px, -12px) rotate(-8deg) scale(0.96);
+}
+
+.film-frame.in-focus .stack-layer.back-1,
+.film-frame:hover .stack-layer.back-1 {
+  transform: translate3d(18px, 9px, -6px) rotate(6.5deg) scale(0.98);
+}
+
+.film-frame:hover .stack-layer.front {
+  transform: translate3d(0, -3px, 10px) scale(1.015);
+}
+
+.stack-count {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.92);
+  border: 1px solid rgba(200, 148, 82, 0.45);
+  color: var(--parchment-text);
+  font: 500 9px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--amber-warm);
+}
+
+.event-place {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(200, 148, 82, 0.14);
+  border: 1px solid rgba(200, 148, 82, 0.34);
+  color: var(--parchment-text);
+}
+
+.event-meta h3 {
+  margin: 0;
+  font: 600 clamp(22px, 2.3vw, 30px)/1.14 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--parchment-text);
+}
+
+.event-meta p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--parchment-soft);
+}
+
+.event-thumbs-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-thumbs-mini img,
+.event-thumbs-mini span.vid-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(200, 148, 82, 0.42);
+}
+
+.event-thumbs-mini span.vid-pill {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #9c6b32, #c89452);
+  color: #140e0a;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.event-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--amber-warm);
+}
+
+.event-cta i {
+  font-style: normal;
+  transition: transform 0.25s;
+}
+
+.film-frame:hover .event-cta i {
+  transform: translate(3px, -3px);
+}
+
+/* Contact Sheet Grid Mode */
+.reel-track.is-grid .reel-stage {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  perspective: none;
+  padding: 20px 0 40px;
+  cursor: default;
+}
+
+.reel-track.is-grid .reel-hud,
+.reel-track.is-grid .reel-scroll-cue,
+.reel-track.is-grid .reel-track-guides,
+.reel-track.is-grid .reel-shadow-pool,
+.reel-track.is-grid .reel-back-glow,
+.reel-track.is-grid .film-back {
+  display: none;
+}
+
+.reel-track.is-grid .reel-cylinder {
+  width: min(1180px, calc(100% - 48px));
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  transform: none !important;
+}
+
+.reel-track.is-grid .film-frame {
+  position: relative;
+  inset: auto;
+  height: 365px;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 1 !important;
+}
+
+.reel-track.is-grid .film-front {
+  position: relative;
+  transform: none !important;
+}
+
+/* =========================================================
+   PERSONAL FOOTER (MATTE ESPRESSO + ANTIQUE PARCHMENT)
+   ========================================================= */
+.p-footer {
+  width: min(1140px, calc(100% - 56px));
+  margin: 0 auto 48px;
+  padding: 36px clamp(24px, 4vw, 44px);
+  border-radius: 24px;
+  border: 1px solid rgba(200, 148, 82, 0.30);
+  background: linear-gradient(155deg, #211812, #150f0b);
+  color: var(--parchment-text);
+  box-shadow:
+    0 28px 60px -20px var(--charcoal-shadow-deep),
+    0 12px 28px -10px var(--charcoal-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.p-footer h2 {
+  margin: 0 0 6px;
+  font: 500 clamp(24px, 3vw, 34px)/1.15 var(--serif);
+  color: var(--parchment-text);
+}
+
+.p-footer p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--parchment-soft);
+}
+
+.p-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   FLOATING MATTE ESPRESSO BACKGROUND MUSIC PILL
+   ========================================================= */
+.audio-pill {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 65;
+}
+
+.audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 148, 82, 0.38);
+  background: rgba(24, 17, 13, 0.92);
+  color: var(--parchment-text);
+  box-shadow: 0 18px 40px -10px var(--charcoal-shadow-deep);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.audio-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber-warm);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  width: 18px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--amber-warm);
+  transition: height 0.2s;
+}
+
+.audio-pill.is-playing .eq-bars i:nth-child(1) { animation: eq-bounce 0.7s ease-in-out infinite alternate; }
+.audio-pill.is-playing .eq-bars i:nth-child(2) { animation: eq-bounce 0.5s ease-in-out 0.15s infinite alternate; }
+.audio-pill.is-playing .eq-bars i:nth-child(3) { animation: eq-bounce 0.8s ease-in-out 0.3s infinite alternate; }
+.audio-pill.is-playing .eq-bars i:nth-child(4) { animation: eq-bounce 0.6s ease-in-out 0.1s infinite alternate; }
+
+@keyframes eq-bounce {
+  from { height: 4px; }
+  to { height: 16px; }
+}
+
+.audio-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.audio-meta b {
+  font: 500 9px var(--mono);
+  letter-spacing: 0.11em;
+  color: var(--amber-warm);
+}
+
+.audio-meta small {
+  font: 500 11.5px var(--sans);
+  color: var(--parchment-text);
+}
+
+/* =========================================================
+   ALBUM MODAL & LIGHTBOX (ESPRESSO & ANTIQUE PARCHMENT)
+   ========================================================= */
+.album-dialog {
+  width: min(1040px, calc(100% - 28px));
+  max-height: min(90vh, 940px);
+  border: 1px solid rgba(200, 148, 82, 0.38);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #1f1611, #130e0a);
+  color: var(--parchment-text);
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: 0 40px 120px rgba(4, 2, 1, 0.94);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.28s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), display 0.28s allow-discrete, overlay 0.28s allow-discrete;
+}
+
+.album-dialog[open] { opacity: 1; transform: none; }
+
+@starting-style {
+  .album-dialog[open] { opacity: 0; transform: translateY(18px) scale(0.97); }
+}
+
+.album-dialog::backdrop {
+  background: rgba(8, 5, 3, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.album-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(200, 148, 82, 0.22);
+  margin-bottom: 20px;
+}
+
+.album-kicker {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--amber-warm);
+}
+
+.album-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.album-nav-btn,
+.album-close {
+  border: 1px solid rgba(200, 148, 82, 0.36);
+  background: rgba(255, 248, 236, 0.06);
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: var(--parchment-text);
+  font: 500 11px var(--mono);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.album-nav-btn:hover,
+.album-close:hover {
+  background: var(--amber-muted);
+  border-color: var(--amber-warm);
+  color: #140e0a;
+}
+
+.album-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.album-head h2 {
+  margin: 0 0 8px;
+  font: 600 clamp(26px, 3.6vw, 40px)/1.12 var(--serif);
+  color: var(--parchment-text);
+}
+
+.album-head p {
+  margin: 0 0 24px;
+  max-width: 660px;
+  font-size: 14.5px;
+  color: var(--parchment-soft);
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.album-tile {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 148, 82, 0.3);
+  background: #0e0a07;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.28s, border-color 0.28s;
+}
+
+.album-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber-warm);
+}
+
+.album-tile img,
+.album-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.92);
+  border: 1px solid rgba(200, 148, 82, 0.42);
+  color: var(--parchment-text);
+  font: 500 10px var(--mono);
+}
+
+.p-lightbox {
+  width: min(1080px, 94vw);
+  height: min(90vh, 880px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--parchment-text);
+  overflow: visible;
+}
+
+.p-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-lightbox::backdrop {
+  background: rgba(6, 4, 2, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.plb-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.plb-stage img,
+.plb-stage video {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 148, 82, 0.34);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
+  background: #0e0a07;
+}
+
+.plb-cap {
+  padding-top: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: 500 11px var(--mono);
+  color: var(--amber-warm);
+}
+
+.plb-close,
+.plb-nav {
+  position: absolute;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 148, 82, 0.38);
+  background: rgba(22, 16, 12, 0.88);
+  color: var(--parchment-text);
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plb-close { top: 0; right: 0; }
+.plb-nav { top: 50%; margin-top: -22px; }
+.plb-nav.prev { left: 0; }
+.plb-nav.next { right: 0; }
+
+.plb-close:hover,
+.plb-nav:hover {
+  background: var(--amber-muted);
+  color: #140e0a;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1060px) {
+  .reel-hud { display: none; }
+}
+
+@media (max-width: 900px) {
+  .p-brand-name { display: none; }
+  .reel-track.is-grid .reel-cylinder { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .p-hero { grid-template-columns: 1fr; padding: 34px 0 56px; }
+  .whoami-frame { max-width: 290px; justify-self: start; }
+  .reel-cylinder { height: 490px; width: min(500px, 86vw); }
+  .film-inner { grid-template-columns: 1fr; gap: 14px; padding: 14px 16px; }
+  .photo-stack { min-height: 185px; }
+  .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  :root { --header-h: 66px; }
+  .p-header { padding-inline: 18px; }
+  .p-brand-name { display: inline; font-size: 12.5px; }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 148, 82, 0.28);
+    background: rgba(29, 21, 16, 0.84);
+    cursor: pointer;
+  }
+  .menu-toggle > span:not(.sr-only) {
+    width: 15px;
+    height: 1.5px;
+    background: var(--parchment-text);
+  }
+  .p-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 20px 18px;
+    background: rgba(18, 13, 10, 0.97);
+    border-bottom: 1px solid rgba(200, 148, 82, 0.20);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.25s;
+  }
+  .p-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .p-nav > a:not(.space-pill) {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(200, 148, 82, 0.14);
+  }
+  .space-switch { align-self: flex-start; margin-top: 12px; }
+  .album-grid { grid-template-columns: 1fr; }
+  .audio-pill { right: 14px; bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wash { animation: none !important; }
+}

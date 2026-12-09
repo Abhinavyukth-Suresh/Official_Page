@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d0a">
+  <meta name="description" content="Abhinav Yukth Suresh — Personal space, 35mm visual film roll, court moments, and travel frames.">
+  <title>Abhinav Yukth Suresh — Personal Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/personal.css">
+  <script src="assets/js/personal.js" defer></script>
+</head>
+<body>
+  <!-- Organic SVG turbulence filter for warm darkroom amber washes -->
+  <svg class="sr-only" aria-hidden="true">
+    <filter id="watercolor-bleed">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="watercolor-backdrop" aria-hidden="true">
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="wash wash-3"></div>
+    <div class="wash wash-4"></div>
+  </div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="pigment-canvas" aria-hidden="true"></canvas>
+  <div id="scroll-ribbon" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="p-header">
+    <a class="p-brand" href="index.html" aria-label="Abhinav Yukth Suresh home">
+      <span class="p-mark">A<span>.</span></span>
+      <span class="p-brand-name">Abhinav Yukth Suresh</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="p-nav">
+      <span></span><span></span>
+      <span class="sr-only">Open navigation</span>
+    </button>
+
+    <nav class="p-nav" id="p-nav" aria-label="Personal page navigation">
+      <a href="#whoami">Who Am I</a>
+      <a href="#events">Film Roll</a>
+      <a href="#contact">Connect</a>
+
+      <div class="space-switch" role="group" aria-label="Switch between professional and personal site">
+        <a class="space-pill" href="index.html">Professional</a>
+        <a class="space-pill is-active" href="personal.html" aria-current="page">Personal ✳</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Who Am I -->
+    <section class="p-hero" id="whoami">
+      <div>
+        <span class="p-kicker"><i class="kicker-dot" aria-hidden="true"></i>OFF THE CHALKBOARD · 35MM DARKROOM &amp; LIFE</span>
+        <h1>Beyond the<br><em>equations.</em></h1>
+        <p class="p-tagline">
+          When I step away from Hamiltonians and simulation, you’ll usually find me on the <b>badminton</b> court, with <b>music</b>. on, or heading out on a sudden or short <b>trip with no real plan</b>.
+        </p>
+
+        <div class="p-hero-actions">
+          <a class="p-btn" href="#events">Spin the Film Roll <span>↓</span></a>
+          <a class="p-btn-glass" href="index.html">← Research Portfolio</a>
+        </div>
+
+        <div class="chapter-pills" aria-label="Jump to film roll chapter">
+          <button type="button" data-jump-idx="0">01 · IISER TVM</button>
+          <button type="button" data-jump-idx="1">02 · Badminton</button>
+          <button type="button" data-jump-idx="2">03 · Pune</button>
+          <button type="button" data-jump-idx="3">04 · Trivandrum</button>
+          <button type="button" data-jump-idx="4">05 · Goa</button>
+          <button type="button" data-jump-idx="5">06 · Hometown</button>
+        </div>
+      </div>
+
+      <div class="whoami-frame">
+        <div class="whoami-halo" aria-hidden="true"></div>
+        <figure class="whoami-card">
+          <div class="whoami-photo">
+            <img src="assets/personal/WhoAmI/profile_edited.jpg" alt="Portrait of Abhinav Yukth Suresh">
+          </div>
+          <figcaption>
+            <span>
+              <b>Abhinav Yukth</b>
+              <small>KERALA · INDIA</small>
+            </span>
+            <span class="whoami-badge">35MM · REEL</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3D Cylindrical 35mm Movie Film Roll (+X Oblique Perspective showing Front & Back) -->
+    <section class="events-section" id="events" aria-labelledby="reel-heading">
+      <div class="events-header">
+        <div>
+          <span class="p-kicker"><i class="kicker-dot" aria-hidden="true"></i>CELLULOID CONTACT REEL · 3D DEPTH</span>
+          <h2 id="reel-heading">Moments on<br><em>the film roll.</em></h2>
+          <p class="events-sub">Scroll to spin the 35mm drum, drag horizontally to inspect the back of the celluloid loop, or click any frame to open the full reel.</p>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="View mode">
+          <button class="mode-btn is-active" type="button" data-mode="reel">3D Film Roll</button>
+          <button class="mode-btn" type="button" data-mode="grid">Contact Sheet</button>
+        </div>
+      </div>
+
+      <div class="reel-track" id="reel-track">
+        <div class="reel-stage" id="reel-stage">
+          <div class="reel-back-glow" aria-hidden="true"></div>
+          <div class="reel-track-guides" aria-hidden="true"></div>
+          <div class="reel-shadow-pool" aria-hidden="true"></div>
+
+          <!-- Mechanical Brass & Espresso Spool HUD -->
+          <aside class="reel-hud" aria-label="Film roll position">
+            <div class="reel-wheel-icon" id="reel-wheel-icon" aria-hidden="true">
+              <span class="reel-wheel-core"></span>
+            </div>
+            <span class="reel-angle" id="reel-angle">0°</span>
+            <span class="reel-yaw-tag" id="reel-yaw-tag">+24° X</span>
+            <div class="reel-dots" id="reel-dots">
+              <button type="button" class="is-active" data-idx="0" data-label="01 · IISER" aria-label="Jump to IISER Memories"></button>
+              <button type="button" data-idx="1" data-label="02 · Badminton" aria-label="Jump to Badminton"></button>
+              <button type="button" data-idx="2" data-label="03 · Pune" aria-label="Jump to Pune"></button>
+              <button type="button" data-idx="3" data-label="04 · TVM" aria-label="Jump to Trivandrum"></button>
+              <button type="button" data-idx="4" data-label="05 · Goa" aria-label="Jump to Goa"></button>
+              <button type="button" data-idx="5" data-label="06 · Hometown" aria-label="Jump to Hometown"></button>
+            </div>
+          </aside>
+
+          <!-- 3D Cylindrical Film Strip (tilted slightly in +X so the curved back of the reel is visible) -->
+          <div class="reel-cylinder" id="reel-cylinder">
+            <!-- Frame 01: IISER Memories -->
+            <button class="film-frame in-focus" type="button" data-album="iiser" data-idx="0">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 1A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><video src="assets/personal/IISER_MEMORIES/VID_20261207_231409_874.mp4" muted loop playsinline preload="none"></video></div>
+                    <div class="stack-layer back-1"><video src="assets/personal/IISER_MEMORIES/VID_20261207_231358_810.mp4" muted loop playsinline preload="none"></video></div>
+                    <div class="stack-layer front"><img src="assets/personal/IISER_MEMORIES/PXL_20250324_140448988.MP~3.jpg" alt="IISER Memories Polaroid"></div>
+                    <span class="stack-count">1 PHOTO · 2 CLIPS</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 01A // 35MM</span>
+                      <span class="event-place">IISER TVM</span>
+                    </div>
+                    <h3>IISER Memories</h3>
+                    <p>Polaroid prints, late-night campus walks, and unscripted moments from life at IISER Thiruvananthapuram.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/IISER_MEMORIES/PXL_20250324_140448988.MP~3.jpg" alt="">
+                      <span class="vid-pill">▶</span>
+                      <span class="vid-pill">▶</span>
+                    </div>
+                    <span class="event-cta">Open reel (3 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">01 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">1A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 01A</span>
+                    <span class="back-sub">IISER THIRUVANANTHAPURAM ARCHIVE</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 01</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Frame 02: Badminton & IISM -->
+            <button class="film-frame" type="button" data-album="badminton" data-idx="1">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 2A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><video src="assets/personal/Badminton/FinalGame_IISER.mp4" muted loop playsinline preload="none"></video></div>
+                    <div class="stack-layer back-1"><img src="assets/personal/Badminton/IISM_2022.jpg" alt="IISM 2022" loading="lazy"></div>
+                    <div class="stack-layer front"><img src="assets/personal/Badminton/IISM_2023.jpg" alt="IISM 2023 smash" loading="lazy"></div>
+                    <span class="stack-count">2 PHOTOS · 4 CLIPS</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 02A // 35MM</span>
+                      <span class="event-place">IISM COURT</span>
+                    </div>
+                    <h3>Badminton &amp; IISM</h3>
+                    <p>Mid-air jump smashes, final-game rallies, and team spirit across Inter-IISER Sports Meet tournaments.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/Badminton/IISM_2023.jpg" alt="">
+                      <img src="assets/personal/Badminton/IISM_2022.jpg" alt="">
+                      <span class="vid-pill">▶</span>
+                      <span class="vid-pill">▶</span>
+                    </div>
+                    <span class="event-cta">Open reel (6 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">02 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">2A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 02A</span>
+                    <span class="back-sub">INTER-IISER SPORTS MEET REEL</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 02</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Frame 03: Pune -->
+            <button class="film-frame" type="button" data-album="pune" data-idx="2">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 3A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><img src="assets/personal/Pune/IMG_20261208_124551_0143.jpg" alt="Pune night frame" loading="lazy"></div>
+                    <div class="stack-layer back-1"><img src="assets/personal/Pune/IMG_20261208_124546_0237.jpg" alt="Pune street light" loading="lazy"></div>
+                    <div class="stack-layer front"><img src="assets/personal/Pune/IMG_20251220_205244.jpg" alt="Pune night dome" loading="lazy"></div>
+                    <span class="stack-count">5 PHOTOS · 3 CLIPS</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 03A // 35MM</span>
+                      <span class="event-place">PUNE</span>
+                    </div>
+                    <h3>Pune </h3>
+                    <p>Glowing architecture after dark, floating red balloons, evening strolls, and city lights.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/Pune/IMG_20251220_205244.jpg" alt="">
+                      <img src="assets/personal/Pune/IMG_20261208_124546_0237.jpg" alt="">
+                      <img src="assets/personal/Pune/IMG_20261208_124556_0609.jpg" alt="">
+                      <span class="vid-pill">▶</span>
+                    </div>
+                    <span class="event-cta">Open reel (8 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">03 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">3A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 03A</span>
+                    <span class="back-sub">PUNE NOCTURNE NEGATIVE</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 03</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Frame 04: Trivandrum -->
+            <button class="film-frame" type="button" data-album="tvm" data-idx="3">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 4A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><img src="assets/personal/TVM/20220430_094652.jpg" alt="Trivandrum hills" loading="lazy"></div>
+                    <div class="stack-layer back-1"><img src="assets/personal/TVM/SGCAM_20260208_181334161.jpg" alt="Trivandrum dusk" loading="lazy"></div>
+                    <div class="stack-layer front"><img src="assets/personal/TVM/PXL_20250224_195512540.PORTRAIT.jpg" alt="Neon street trails in TVM" loading="lazy"></div>
+                    <span class="stack-count">5 PHOTOS · 1 CLIP</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 04A // 35MM</span>
+                      <span class="event-place">THIRUVANANTHAPURAM</span>
+                    </div>
+                    <h3>Trivandrum</h3>
+                    <p>Neon auto-rickshaw trails at night, misty hills, coastal skies, and everyday Kerala rhythm.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/TVM/PXL_20250224_195512540.PORTRAIT.jpg" alt="">
+                      <img src="assets/personal/TVM/20220430_094144.jpg" alt="">
+                      <img src="assets/personal/TVM/SGCAM_20260228_183158998.jpg" alt="">
+                      <span class="vid-pill">▶</span>
+                    </div>
+                    <span class="event-cta">Open reel (6 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">04 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">4A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 04A</span>
+                    <span class="back-sub">THIRUVANANTHAPURAM CONTACT STRIP</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 04</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Frame 05: Goa -->
+            <button class="film-frame" type="button" data-album="goa" data-idx="4">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 5A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><img src="assets/personal/GOA/IMG20240304215925.jpg" alt="Goa evening" loading="lazy"></div>
+                    <div class="stack-layer back-1"><img src="assets/personal/GOA/IMG20240305174456.jpg" alt="Goa golden hour" loading="lazy"></div>
+                    <div class="stack-layer front"><img src="assets/personal/GOA/IMG-20240306-WA0004.jpg" alt="Old Goa Basilica" loading="lazy"></div>
+                    <span class="stack-count">3 PHOTOS · 1 CLIP</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 05A // 35MM</span>
+                      <span class="event-place">OLD GOA &amp; COAST</span>
+                    </div>
+                    <h3>Goa</h3>
+                    <p>Sun-washed stone facades in Old Goa, golden-hour horizons, and warm coastal nights.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/GOA/IMG-20240306-WA0004.jpg" alt="">
+                      <img src="assets/personal/GOA/IMG20240304215925.jpg" alt="">
+                      <img src="assets/personal/GOA/IMG20240305174456.jpg" alt="">
+                      <span class="vid-pill">▶</span>
+                    </div>
+                    <span class="event-cta">Open reel (4 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">05 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">5A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 05A</span>
+                    <span class="back-sub">OLD GOA &amp; COASTAL EMULSION</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 05</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Frame 06: Hometown -->
+            <button class="film-frame" type="button" data-album="hometown" data-idx="5">
+              <div class="film-face film-front">
+                <div class="film-sprockets" aria-hidden="true">
+                  <span class="film-edge-code">KODAK 400TX · SAFETY FILM</span>
+                  <span class="film-edge-code">▸ 6A</span>
+                </div>
+                <div class="film-inner">
+                  <div class="photo-stack">
+                    <div class="stack-layer back-2"><img src="assets/personal/HomeTown/20210821_194617.jpg" alt="Hometown dusk" loading="lazy"></div>
+                    <div class="stack-layer back-1"><img src="assets/personal/HomeTown/20210311_173508.jpg" alt="Hometown afternoon" loading="lazy"></div>
+                    <div class="stack-layer front"><img src="assets/personal/HomeTown/20210207_175350.jpg" alt="Hometown pathway" loading="lazy"></div>
+                    <span class="stack-count">6 PHOTOS</span>
+                  </div>
+                  <div class="event-meta">
+                    <div class="event-eyebrow">
+                      <span>EXP 06A // 35MM</span>
+                      <span class="event-place">HOMETOWN · 2021</span>
+                    </div>
+                    <h3>Hometown</h3>
+                    <p>Quiet pathways, twilight skies, and unhurried frames from where everything began.</p>
+                    <div class="event-thumbs-mini" aria-hidden="true">
+                      <img src="assets/personal/HomeTown/20210207_175350.jpg" alt="">
+                      <img src="assets/personal/HomeTown/20210416_222533.jpg" alt="">
+                      <img src="assets/personal/HomeTown/20211007_181634.jpg" alt="">
+                      <img src="assets/personal/HomeTown/20211102_110509.jpg" alt="">
+                    </div>
+                    <span class="event-cta">Open reel (6 items) <i>↗</i></span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom" aria-hidden="true">
+                  <span class="film-edge-code">35MM ARCHIVE</span>
+                  <span class="film-edge-code">06 · 06</span>
+                </div>
+              </div>
+              <div class="film-face film-back" aria-hidden="true">
+                <div class="film-sprockets">
+                  <span class="film-edge-code">XT004 KADOK · EMULSION BACK</span>
+                  <span class="film-edge-code">6A ◂</span>
+                </div>
+                <div class="film-back-body">
+                  <div class="film-back-strip">
+                    <span class="back-stamp">35MM ACETATE · FRAME 06A</span>
+                    <span class="back-sub">HOMETOWN ARCHIVE · 2021</span>
+                  </div>
+                </div>
+                <div class="film-sprockets bottom">
+                  <span class="film-edge-code">SAFETY FILM</span>
+                  <span class="film-edge-code">06 · 06</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="reel-scroll-cue" aria-hidden="true">SCROLL TO SPIN REEL · DRAG SIDEWAYS TO ORBIT +X · CLICK FRAME TO EXPAND</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-footer" id="contact">
+      <div>
+        <h2>Back to the equations?</h2>
+        <p>Explore my condensed matter research, simulation engines, and systems projects.</p>
+      </div>
+      <div class="p-footer-links">
+        <a class="p-btn-glass" href="mailto:abhinavyukths@gmail.com">abhinavyukths@gmail.com</a>
+        <a class="p-btn" href="index.html">Professional Portfolio <span>↗</span></a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Background Audio & Floating Warm Espresso Music Controller -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/personal/Christina Perri - A Thousand Years (Piano Cello Cover).mp3" type="audio/mpeg">
+    <source src="assets/media/Christina Perri - A Thousand Years (Piano Cello Cover).mp3" type="audio/mpeg">
+    <source src="Christina Perri - A Thousand Years (Piano Cello Cover).mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="audio-pill" id="audio-pill" role="region" aria-label="Background music player">
+    <button class="audio-toggle" id="audio-toggle" type="button" aria-label="Play or pause background music" aria-pressed="false">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="audio-meta">
+        <b id="audio-status">SOUNDTRACK · CLICK TO PLAY</b>
+        <small>A Thousand Years (Piano &amp; Cello)</small>
+      </span>
+    </button>
+  </div>
+
+  <!-- Album Dialog -->
+  <dialog class="album-dialog" id="album-dialog" aria-labelledby="album-title">
+    <div class="album-topbar">
+      <span class="album-kicker" id="album-kicker">CHAPTER 01</span>
+      <div class="album-controls">
+        <button class="album-nav-btn" id="album-prev-ev" type="button">← Prev Reel</button>
+        <button class="album-nav-btn" id="album-next-ev" type="button">Next Reel →</button>
+        <button class="album-close" id="album-close" type="button" aria-label="Close reel">×</button>
+      </div>
+    </div>
+    <div class="album-head">
+      <h2 id="album-title"></h2>
+      <p id="album-desc"></p>
+    </div>
+    <div class="album-grid" id="album-grid"></div>
+  </dialog>
+
+  <!-- Full-screen Media Lightbox -->
+  <dialog class="p-lightbox" id="p-lightbox" aria-label="Media viewer">
+    <button class="plb-close" id="plb-close" type="button" aria-label="Close">×</button>
+    <button class="plb-nav prev" id="plb-prev" type="button" aria-label="Previous">←</button>
+    <button class="plb-nav next" id="plb-next" type="button" aria-label="Next">→</button>
+    <div class="plb-stage" id="plb-stage"></div>
+    <div class="plb-cap">
+      <b id="plb-title"></b>
+      <span id="plb-count"></span>
+    </div>
+  </dialog>
+</body>
+</html>
