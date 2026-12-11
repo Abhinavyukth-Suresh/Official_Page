@@ -7,6 +7,7 @@
   /* =========================================================
      EVENT ALBUM MANIFEST (ALL PHOTOS & VIDEOS PER EVENT)
      ========================================================= */
+  const thumb = s => s.replace("assets/personal/", "assets/personal/_t/");
   const ALBUMS = [
     {
       id: "iiser",
@@ -175,7 +176,7 @@
 
   const sizeCanvas = () => {
     if (!canvas || !ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = 0.5; // soft gradients: half-res looks identical with ~9x fewer pixels to fill
     cw = window.innerWidth;
     ch = window.innerHeight;
     canvas.width = cw * dpr;
@@ -278,10 +279,25 @@
     window.addEventListener("pointercancel", endDrag);
   }
 
-  function updateFilmRoll(t = 0) {
-    const vh = window.innerHeight;
-    const maxS = Math.max(1, document.documentElement.scrollHeight - vh);
-    if (ribbon) ribbon.style.transform = `scaleX(${clamp(window.scrollY / maxS, 0, 1)})`;
+  /* ---- perf: cached geometry + write-only-on-change DOM updates ---- */
+  let trackTop = 0, trackH = 0, vhNow = window.innerHeight, smoothProgress = 0, lastT = 0, lastBest = -1;
+  const setText = (el, v) => { if (el && el._v !== v) { el._v = v; el.textContent = v; } };
+  const measure = () => {
+    vhNow = window.innerHeight;
+    if (reelTrack) { trackTop = reelTrack.getBoundingClientRect().top + window.scrollY; trackH = reelTrack.offsetHeight; }
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+
+  function updateFilmRoll(t = 0, force = false) {
+    const scrollNow = window.scrollY;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - vhNow);
+    if (ribbon) ribbon.style.transform = `scaleX(${clamp(scrollNow / maxS, 0, 1).toFixed(4)})`;
+
+    const rawVel = clamp((scrollNow - lastScrollY) * 0.08, -10, 10);
+    lastScrollY = scrollNow;
 
     if (reduced || isGridMode || !reelTrack) {
       if (cylinder) cylinder.style.transform = "";
@@ -292,26 +308,28 @@
         f.style.visibility = "";
         f.style.pointerEvents = "";
         f.classList.add("in-focus");
+        f._op = f._fl = f._z = f._pe = f._vis = undefined;
       });
       return;
     }
 
-    const rect = reelTrack.getBoundingClientRect();
-    const totalTravel = Math.max(1, rect.height - vh);
-    const scrolled = clamp(-rect.top, 0, totalTravel);
-    const progress = scrolled / totalTravel;
+    // Reel off-screen: nothing to animate, skip all work
+    if (!force && (scrollNow + vhNow < trackTop - 80 || scrollNow > trackTop + trackH + 80)) return;
 
-    // Track scroll velocity for organic 3D inertia
-    const currentScrollY = window.scrollY;
-    const rawVel = clamp((currentScrollY - lastScrollY) * 0.08, -10, 10);
-    lastScrollY = currentScrollY;
+    const dt = clamp(t - lastT, 0.001, 0.05);
+    lastT = t;
+    const totalTravel = Math.max(1, trackH - vhNow);
+    const target = clamp((scrollNow - trackTop) / totalTravel, 0, 1);
+    // Eased progress: wheel steps become a silky glide (frame-rate independent)
+    smoothProgress = force ? target : smoothProgress + (target - smoothProgress) * (1 - Math.exp(-dt * 13));
+    if (Math.abs(target - smoothProgress) < 0.0003) smoothProgress = target;
+
     scrollVelocity += (rawVel - scrollVelocity) * 0.14;
 
-    const totalRotDeg = progress * (frames.length - 1) * STEP_DEG;
+    const totalRotDeg = smoothProgress * (frames.length - 1) * STEP_DEG;
     if (wheelIcon) wheelIcon.style.transform = `rotate(${totalRotDeg.toFixed(1)}deg)`;
-    if (angleReadout) angleReadout.textContent = `${Math.round(totalRotDeg)}°`;
+    setText(angleReadout, `${Math.round(totalRotDeg)}°`);
 
-    // Smooth +X 3D oscillation + pointer parallax + scroll momentum
     const breathYaw = Math.sin(t * 0.85) * 3.8;
     const breathPitch = Math.cos(t * 0.65) * 1.4;
     const targetYaw = clamp(
@@ -319,7 +337,7 @@
       12,
       54
     );
-    smoothYawDeg += (targetYaw - smoothYawDeg) * 0.08;
+    smoothYawDeg += (targetYaw - smoothYawDeg) * (1 - Math.exp(-dt * 5));
 
     const shiftX = (smoothYawDeg - 16) * 1.15;
     const tiltZ = -2.2 - (smoothYawDeg - 24) * 0.06;
@@ -332,7 +350,7 @@
         `rotateX(${pitchX.toFixed(2)}deg) ` +
         `rotateZ(${tiltZ.toFixed(2)}deg)`;
     }
-    if (yawTag) yawTag.textContent = `+${Math.round(smoothYawDeg)}° X`;
+    setText(yawTag, `+${Math.round(smoothYawDeg)}° X`);
 
     const narrow = window.innerWidth <= 820;
     const radius = narrow ? 355 : 410;
@@ -340,24 +358,18 @@
     let bestAbsDeg = Infinity;
 
     frames.forEach((frame, i) => {
-      // Wrap angle cleanly to [-180, 180] so all 6 frames form a continuous 360° drum
       let relDeg = (i * STEP_DEG - totalRotDeg) % 360;
       if (relDeg > 180) relDeg -= 360;
       if (relDeg < -180) relDeg += 360;
       const absDeg = Math.abs(relDeg);
 
-      if (absDeg < bestAbsDeg) {
-        bestAbsDeg = absDeg;
-        bestIdx = i;
-      }
+      if (absDeg < bestAbsDeg) { bestAbsDeg = absDeg; bestIdx = i; }
 
-      frame.style.visibility = "visible";
+      if (frame._vis !== 1) { frame.style.visibility = "visible"; frame._vis = 1; }
       const rad = (relDeg * Math.PI) / 180;
       const y = radius * Math.sin(rad);
       const z = radius * (Math.cos(rad) - 1);
-      const rotX = -relDeg;
 
-      // Front frames (absDeg <= 90) are crisp & bright; back frames (absDeg > 90) stay visible as the curved celluloid back
       const isBackHalf = absDeg > 90;
       const opacity = isBackHalf
         ? clamp(0.84 - ((absDeg - 90) / 90) * 0.24, 0.56, 0.84)
@@ -365,22 +377,28 @@
       const brightness = isBackHalf
         ? clamp(0.82 - ((absDeg - 90) / 90) * 0.22, 0.58, 0.82)
         : clamp(1.0 - (absDeg / 90) * 0.14, 0.84, 1);
-      const blur = isBackHalf
-        ? (0.6 + ((absDeg - 90) / 90) * 1.1).toFixed(2)
-        : "0";
-      const zIndex = Math.round(200 - absDeg);
+      // Quantised blur/brightness: the GPU filter is only rebuilt when a visible step is crossed
+      const blur = isBackHalf ? Math.round((0.6 + ((absDeg - 90) / 90) * 1.1) * 4) / 4 : 0;
+      const br = (Math.round(brightness / 0.02) * 0.02).toFixed(2);
 
-      frame.style.transform = `translate3d(0px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg)`;
-      frame.style.opacity = opacity.toFixed(3);
-      frame.style.filter = blur === "0"
-        ? `brightness(${brightness.toFixed(2)})`
-        : `blur(${blur}px) brightness(${brightness.toFixed(2)})`;
-      frame.style.zIndex = String(zIndex);
-      frame.style.pointerEvents = absDeg < 58 ? "auto" : "none";
-      frame.classList.toggle("in-focus", absDeg < 22);
+      frame.style.transform = `translate3d(0px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${(-relDeg).toFixed(2)}deg)`;
+
+      const op = opacity.toFixed(2);
+      if (frame._op !== op) { frame._op = op; frame.style.opacity = op; }
+      const fl = blur ? `blur(${blur}px) brightness(${br})` : `brightness(${br})`;
+      if (frame._fl !== fl) { frame._fl = fl; frame.style.filter = fl; }
+      const zi = Math.round(200 - absDeg);
+      if (frame._z !== zi) { frame._z = zi; frame.style.zIndex = String(zi); }
+      const pe = absDeg < 58 ? "auto" : "none";
+      if (frame._pe !== pe) { frame._pe = pe; frame.style.pointerEvents = pe; }
+      const focus = absDeg < 22;
+      if (frame._f !== focus) { frame._f = focus; frame.classList.toggle("in-focus", focus); }
     });
 
-    dotBtns.forEach((btn, idx) => btn.classList.toggle("is-active", idx === bestIdx));
+    if (bestIdx !== lastBest) {
+      lastBest = bestIdx;
+      dotBtns.forEach((btn, idx) => btn.classList.toggle("is-active", idx === bestIdx));
+    }
   }
 
   function jumpToFrame(idx) {
@@ -408,13 +426,17 @@
   });
 
   let startTime = performance.now();
+  let lastPig = 0;
   function frameLoop(now) {
     const t = (now - startTime) / 1000;
+    if (!reduced) requestAnimationFrame(frameLoop);
+    // A modal fully covers the page: stop rendering the background scene underneath
+    if (albumDialog.open || lightbox.open) return;
     sx += (mx - sx) * 0.05;
     sy += (my - sy) * 0.05;
-    if (!reduced) drawPigment(t);
+    // The pigment glow is slow & soft: 30fps is visually identical and frees the GPU for the 3D reel
+    if (!reduced && now - lastPig > 33) { drawPigment(t); lastPig = now; }
     updateFilmRoll(t);
-    if (!reduced) requestAnimationFrame(frameLoop);
   }
 
   if (reduced) {
@@ -434,7 +456,8 @@
       isGridMode = btn.dataset.mode === "grid";
       modeBtns.forEach(b => b.classList.toggle("is-active", b === btn));
       reelTrack.classList.toggle("is-grid", isGridMode);
-      updateFilmRoll(0);
+      measure();
+      updateFilmRoll(0, true);
     });
   });
 
@@ -467,7 +490,7 @@
       btn.className = "album-tile";
       btn.setAttribute("aria-label", `Open ${item.label}`);
       if (item.type === "img") {
-        btn.innerHTML = `<img src="${item.src}" alt="${item.label}" loading="lazy">`;
+        btn.innerHTML = `<img src="${thumb(item.src)}" alt="${item.label}" loading="lazy" decoding="async">`;
       } else {
         btn.innerHTML = `<video src="${item.src}" muted loop playsinline preload="metadata"></video><span class="album-play-badge">▶ VIDEO</span>`;
         btn.addEventListener("mouseenter", () => btn.querySelector("video").play().catch(() => {}));
